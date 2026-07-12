@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NCD & Cardiometabolic Grant Watch — India</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --ink:#16262a;
+    --ink-2:#1e363b;
+    --paper:#f6f1e6;
+    --paper-2:#efe8d8;
+    --teal:#3f7c74;
+    --coral:#d9713f;
+    --muted:#8a8f86;
+    --gold:#b8903f;
+    --line: rgba(22,38,42,0.12);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+  }
+  .band{
+    background:var(--ink);
+    color:var(--paper);
+    padding:48px 6vw 34px;
+    position:relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(28px,4vw,44px);
+    margin:0 0 10px;
+    line-height:1.08;
+  }
+  .sub{
+    max-width:640px;
+    color:rgba(246,241,230,0.72);
+    font-size:15px;
+    line-height:1.55;
+    margin-bottom:28px;
+  }
+  .pulse-wrap{ width:100%; max-width:720px; height:34px; margin-bottom:8px;}
+  .pulse-wrap svg{width:100%;height:100%;display:block;}
+  .stats{
+    display:flex;
+    gap:0;
+    flex-wrap:wrap;
+    border-top:1px solid rgba(246,241,230,0.18);
+    margin-top:18px;
+    padding-top:18px;
+  }
+  .stat{
+    padding-right:36px;
+    margin-right:36px;
+    border-right:1px solid rgba(246,241,230,0.18);
+  }
+  .stat:last-child{border-right:none;}
+  .stat-num{
+    font-family:'Fraunces',serif;
+    font-size:30px;
+    font-weight:600;
+    color:var(--paper);
+  }
+  .stat-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:rgba(246,241,230,0.6);
+  }
+
+  main{padding:34px 6vw 70px;}
+  .filters{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:26px;
+  }
+  .filter-btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.03em;
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--ink);
+    padding:8px 14px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .filter-btn:hover{border-color:var(--ink);}
+  .filter-btn.active{
+    background:var(--ink);
+    color:var(--paper);
+    border-color:var(--ink);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(320px,1fr));
+    gap:18px;
+  }
+  .card{
+    background:#fffdf8;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:22px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .card-eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .card h3{
+    font-family:'Fraunces',serif;
+    font-size:19px;
+    font-weight:600;
+    margin:0;
+    line-height:1.3;
+  }
+  .card p{
+    font-size:13.5px;
+    line-height:1.55;
+    color:#3d4744;
+    margin:0;
+  }
+  .tags{display:flex;gap:6px;flex-wrap:wrap;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    background:var(--paper-2);
+    padding:3px 8px;
+    border-radius:3px;
+    color:var(--ink);
+  }
+  .foot{
+    margin-top:auto;
+    padding-top:12px;
+    border-top:1px dashed var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .amount{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    color:var(--gold);
+    font-weight:500;
+  }
+  .status{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    padding:4px 9px;
+    border-radius:999px;
+    letter-spacing:.03em;
+  }
+  .status.open{background:rgba(63,124,116,0.15); color:var(--teal);}
+  .status.soon{background:rgba(217,113,63,0.16); color:var(--coral);}
+  .status.closed{background:rgba(138,143,134,0.16); color:var(--muted);}
+  a.src{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid var(--ink);
+  }
+  a.src:hover{color:var(--coral); border-color:var(--coral);}
+
+  footer{
+    padding:20px 6vw 40px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--muted);
+    max-width:720px;
+    line-height:1.6;
+  }
+</style>
+</head>
+<body>
+
+<div class="band">
+  <div class="eyebrow">Grant Watch · NCD &amp; Cardiometabolic Health · India</div>
+  <h1>Ten funding calls, one pulse check.</h1>
+  <div class="sub">A live-style monitor of research funding relevant to non-communicable disease and cardiometabolic health work in India — pulled from ICMR, DBT, GACD, Wellcome/India Alliance, and international funders active in the region.</div>
+  <div class="pulse-wrap">
+    <svg viewBox="0 0 720 34" preserveAspectRatio="none">
+      <polyline points="0,17 260,17 275,4 288,30 300,17 720,17" fill="none" stroke="#e8dfc9" stroke-width="1.5" opacity="0.5"/>
+      <circle id="pulseDot" cx="0" cy="17" r="4" fill="#d9713f"/>
+    </svg>
+  </div>
+  <div class="stats" id="statsRow"></div>
+</div>
+
+<main>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  Compiled 12 Jul 2026 from public funder pages (ICMR, GACD, DBT/Wellcome India Alliance, Novo Nordisk Foundation, Lilly Foundation). Deadlines and figures reflect what funders had published as of that date — always confirm on the source page before applying. Status auto-calculates against today's date.
+</footer>
+
+<script>
+const TODAY = new Date('2026-07-12');
+
+const grants = [
+  {
+    title: "ANVESHAN Follow-on Small Extramural Grants 2026",
+    funder: "ICMR (India)",
+    category: "india-gov",
+    desc: "Investigator-initiated small grants; NCD risk factors (diet, physical activity, tobacco, etc.) named as a funding priority. Multidisciplinary, solution-focused proposals preferred.",
+    amount: "₹10 lakh – ₹2 crore · up to 3 yrs",
+    deadline: null,
+    deadlineLabel: "Rolling / check EPMS portal",
+    tags: ["NCD priority","Extramural","Early-career friendly"],
+    link: "https://epms.icmr.org.in"
+  },
+  {
+    title: "ICMR Clinical Care Excellence Initiative — Multi-centre Trials for NCDs",
+    funder: "ICMR (India)",
+    category: "india-gov",
+    desc: "Multi-centre clinical trials network specifically addressing non-communicable diseases. EOI stage led to full proposals and October selection.",
+    amount: "Multi-site trial funding",
+    deadline: "2026-04-15",
+    deadlineLabel: "EOI closed 15 Apr 2026",
+    tags: ["Clinical trials","Multi-centre","NCD-specific"],
+    link: "https://www.icmr.gov.in/call-for-proposals"
+  },
+  {
+    title: "Centre for Advanced Research (CAR) 2026",
+    funder: "ICMR (India)",
+    category: "india-gov",
+    desc: "Extramural programme establishing institutional Centres for Advanced Research; priority disease areas typically include cardiometabolic and other NCDs — confirm current-cycle scope.",
+    amount: "Institutional centre grant",
+    deadline: "2026-08-31",
+    deadlineLabel: "31 Aug 2026, 17:00 hrs",
+    tags: ["Institutional","Extramural"],
+    link: "https://www.icmr.gov.in/extramural-grants"
+  },
+  {
+    title: "11th GACD Call — Multisectoral Approaches to NCDs",
+    funder: "GACD, joint with ICMR",
+    category: "intl-partner",
+    desc: "Implementation research on multisectoral (beyond-healthcare) strategies for NCDs in LMICs. ICMR is a named funding partner for India-based teams; ~USD 220k/project via ICMR track.",
+    amount: "~US$220k per project (ICMR track)",
+    deadline: "2026-06-17",
+    deadlineLabel: "Stage 1 closed 17 Jun 2026",
+    tags: ["Implementation research","LMIC","Consortium required"],
+    link: "https://www.gacd.org/funding/current-call-for-applications/multisectors-call"
+  },
+  {
+    title: "GACD — NIH Health Systems & Multisectoral NCD Call",
+    funder: "GACD / US NIH",
+    category: "intl-partner",
+    desc: "NIH-run track of the GACD NCD programme; expected to open later in 2026. Worth a recurring check for the announcement.",
+    amount: "TBA",
+    deadline: null,
+    deadlineLabel: "Expected later in 2026",
+    tags: ["Upcoming","Watch this space"],
+    link: "https://www.gacd.org/funding/current-funding-calls"
+  },
+  {
+    title: "DBT/Wellcome Trust India Alliance — Phase III Fellowships & Grants",
+    funder: "DBT + Wellcome Trust (India Alliance)",
+    category: "india-gov",
+    desc: "Early Career, Intermediate and Senior Fellowships plus Collaborative Grants across biomedical, clinical and public health research — open to cardiometabolic/NCD-focused proposals, no disease restriction.",
+    amount: "Up to ₹3.6–4.5 crore depending on track",
+    deadline: null,
+    deadlineLabel: "Check indiaalliance.org/fellowshipdeadlines",
+    tags: ["Fellowship","Career-stage","Open topic"],
+    link: "https://www.indiaalliance.org/applicants/fellowships-at-a-glance"
+  },
+  {
+    title: "Healthier India Program — Cardiometabolic Innovation Challenge",
+    funder: "Novo Nordisk Foundation + FITT, IIT Delhi",
+    category: "intl-foundation",
+    desc: "Challenge-driven innovation grants for scalable cardiometabolic disease solutions — screening, early detection, patient engagement tech. Includes incubation and investor access.",
+    amount: "Up to ₹20 lakh + incubation support",
+    deadline: null,
+    deadlineLabel: "Rolling cohorts — check FITT site",
+    tags: ["Innovation/startup","Cardiometabolic-specific","India-based"],
+    link: "https://researchmatics.com/fundings/healthier-india-program"
+  },
+  {
+    title: "Challenge Programme 2026 — Modelling Human Cardiometabolic Disease",
+    funder: "Novo Nordisk Foundation",
+    category: "intl-foundation",
+    desc: "Large strategic grants for cardiometabolic disease modelling (organoids, iPSC, spatial omics). Main applicant must be EU/Nordic-based, but co-applicant institutions anywhere globally — a route in for Indian co-investigators.",
+    amount: "Up to DKK 150M programme total",
+    deadline: null,
+    deadlineLabel: "Check novonordiskfonden.dk",
+    tags: ["Co-applicant route","Cardiometabolic-specific","Large scale"],
+    link: "https://novonordiskfonden.dk/en/grant/challenge-programme-2026-modelling-human-cardiometabolic-disease/"
+  },
+  {
+    title: "Female Heart — Clinical Research Grants",
+    funder: "Novo Nordisk Foundation",
+    category: "intl-foundation",
+    desc: "New programme on women's cardiovascular health. Main applicant based in Nordics, but co-applicants from anywhere globally — relevant for India-based collaborators on sex-specific CVD research.",
+    amount: "TBA per grant",
+    deadline: null,
+    deadlineLabel: "Plans still being shaped",
+    tags: ["Women's CVD","Co-applicant route","Early signal"],
+    link: "https://novonordiskfonden.dk/en/news/new-grants-kickstart-major-effort-on-womens-cardiovascular-health/"
+  },
+  {
+    title: "SERB Core Research Grant / Ramanujan / MATRICS Schemes",
+    funder: "SERB, Dept. of Science & Technology (India)",
+    category: "india-gov",
+    desc: "General basic-research funding (not disease-specific) that regularly supports biomedical, physiology and public-health investigators — a viable route for foundational cardiometabolic/NCD science, not just clinical trials.",
+    amount: "Varies by scheme (CRG, Ramanujan Fellowship, MATRICS, etc.)",
+    deadline: null,
+    deadlineLabel: "Rolling — check serb.gov.in for scheme-wise windows",
+    tags: ["Basic research","Open topic","Career-stage schemes"],
+    link: "https://serb.gov.in/"
+  },
+  {
+    title: "Horizon Europe Cluster 1 Health — AI Biomarkers for Chronic NCDs",
+    funder: "European Commission (Horizon Europe)",
+    category: "intl-partner",
+    desc: "2027 topic (HORIZON-HLTH-2027-02-TOOL-01) on AI-driven predictive biomarkers for chronic NCD progression. Health Cluster is explicitly open to third countries, with the 2026-27 work programme naming India as a priority collaboration region — though non-associated entities like India typically need complementary national co-funding rather than direct EU funds.",
+    amount: "~€6-8M per project (indicative, up to 6 projects)",
+    deadline: null,
+    deadlineLabel: "Two-stage call — see Funding & Tenders Portal for 2027 window",
+    tags: ["India named priority","Needs co-funding route","Large consortium"],
+    link: "https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe/cluster-1-health_en"
+  },
+  {
+    title: "Lilly Foundation — Cardiometabolic NCD Access Grants",
+    funder: "Lilly Foundation",
+    category: "intl-foundation",
+    desc: "Funds US-registered charitable organisations working on NCD/cardiometabolic access in resource-limited settings (e.g. past grants to Partners In Health, PATH). Indian teams typically need to partner with an eligible US 501(c)(3) as prime applicant.",
+    amount: "US$1M–2.5M range (past awards)",
+    deadline: null,
+    deadlineLabel: "Check back 2027 per Foundation notice",
+    tags: ["Requires US partner","Access-focused","Closed for now"],
+    link: "https://www.lilly.com/about/lilly-foundation"
+  }
+];
+
+function daysTo(dateStr){
+  if(!dateStr) return null;
+  const d = new Date(dateStr);
+  return Math.round((d - TODAY)/(1000*60*60*24));
+}
+
+function statusOf(g){
+  const days = daysTo(g.deadline);
+  if(days === null) return {cls:'open', label:'Open / Rolling'};
+  if(days < 0) return {cls:'closed', label:'Closed'};
+  if(days <= 45) return {cls:'soon', label:`Closing in ${days}d`};
+  return {cls:'open', label:`Open · ${days}d left`};
+}
+
+const categories = [
+  {key:'all', label:'All calls'},
+  {key:'india-gov', label:'India government'},
+  {key:'intl-partner', label:'International partnership (India-eligible)'},
+  {key:'intl-foundation', label:'International foundations'}
+];
+
+let activeFilter = 'all';
+
+function render(){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  const visible = grants.filter(g => activeFilter==='all' || g.category===activeFilter);
+  visible.forEach(g=>{
+    const st = statusOf(g);
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-eyebrow">${g.funder}</div>
+      <h3>${g.title}</h3>
+      <p>${g.desc}</p>
+      <div class="tags">${g.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="foot">
+        <div>
+          <div class="amount">${g.amount}</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8a8f86;margin-top:2px;">${g.deadlineLabel}</div>
+        </div>
+        <span class="status ${st.cls}">${st.label}</span>
+      </div>
+      <a class="src" href="${g.link}" target="_blank" rel="noopener">View source →</a>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function renderFilters(){
+  const wrap = document.getElementById('filters');
+  categories.forEach(c=>{
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn' + (c.key==='all' ? ' active':'');
+    btn.textContent = c.label;
+    btn.onclick = ()=>{
+      activeFilter = c.key;
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    };
+    wrap.appendChild(btn);
+  });
+}
+
+function renderStats(){
+  const openCount = grants.filter(g=>statusOf(g).cls!=='closed').length;
+  const soonCount = grants.filter(g=>statusOf(g).cls==='soon').length;
+  const row = document.getElementById('statsRow');
+  const stats = [
+    {n:grants.length, l:'Calls tracked'},
+    {n:openCount, l:'Currently open'},
+    {n:soonCount, l:'Closing within 45d'},
+    {n:8, l:'Funder sources'}
+  ];
+  stats.forEach(s=>{
+    const d = document.createElement('div');
+    d.className='stat';
+    d.innerHTML = `<div class="stat-num">${s.n}</div><div class="stat-label">${s.l}</div>`;
+    row.appendChild(d);
+  });
+}
+
+// gentle pulse animation along the ECG line
+function animatePulse(){
+  const dot = document.getElementById('pulseDot');
+  let x = 0;
+  const path = [[0,17],[260,17],[275,4],[288,30],[300,17],[720,17]];
+  let t = 0;
+  function step(){
+    t += 0.006;
+    if(t>1) t=0;
+    const totalLen = path.length-1;
+    const pos = t*totalLen;
+    const i = Math.min(Math.floor(pos), totalLen-1);
+    const localT = pos - i;
+    const [x1,y1] = path[i];
+    const [x2,y2] = path[i+1];
+    const x = x1 + (x2-x1)*localT;
+    const y = y1 + (y2-y1)*localT;
+    dot.setAttribute('cx', x);
+    dot.setAttribute('cy', y);
+    requestAnimationFrame(step);
+  }
+  step();
+}
+
+async function tryLoadLiveData(){
+  // If this dashboard is hosted alongside grants_data.json (e.g. via the
+  // GitHub Actions refresh workflow), pull in the latest agent-fetched
+  // data and merge it in. Falls back silently to the embedded sample
+  // data above if the file isn't present (e.g. viewing this file locally).
+  try{
+    const res = await fetch('grants_data.json', {cache:'no-store'});
+    if(!res.ok) return;
+    const data = await res.json();
+    if(Array.isArray(data.grants) && data.grants.length){
+      const mapped = data.grants.map(g => ({
+        title: g.title,
+        funder: g.funder,
+        category: g.category || 'intl-foundation',
+        desc: g.desc,
+        amount: g.amount || 'Not specified',
+        deadline: g.deadline || null,
+        deadlineLabel: g.deadline_label || (g.deadline ? g.deadline : 'Rolling / check source'),
+        tags: g.tags || [],
+        link: g.link
+      }));
+      grants.length = 0;
+      grants.push(...mapped);
+      document.querySelector('.sub').textContent =
+        `Live agent data — last refreshed ${data.generated_on}. Pulled from ICMR, DBT/SERB, GACD, Horizon Europe, Wellcome/India Alliance, and international funders active in India.`;
+      document.getElementById('statsRow').innerHTML = '';
+      renderStats();
+      render();
+    }
+  }catch(e){
+    // no live data file present — keep embedded sample data
+  }
+}
+
+renderFilters();
+renderStats();
+render();
+animatePulse();
+tryLoadLiveData();
+</script>
+
+</body>
+</html>
